@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yasaber <yasaber@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: mohoussa <mohoussa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 13:16:22 by yasaber           #+#    #+#             */
-/*   Updated: 2026/12/04 16:26:35 by yasaber          ###   ########.fr       */
+/*   Updated: 2026/12/08 16:03:00 by mohoussa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,15 +16,18 @@
 # include <unistd.h>
 # include <stdlib.h>
 # include <limits.h>
-
+#include <stdio.h>
 typedef struct s_list
 {
 	int				value;
 	int				index;
+	int				rank;
 	struct s_list	*prev;
 	struct s_list	*next;
 }					t_list;
-
+void			ft_set_index(t_list **a);
+void			ft_set_rank(t_list **a);
+void   			ft_medop(t_list **a,t_list **b,int min_rank, int max_rank);
 int				ft_valid_atoi(char *str, int *num);
 int				main(int argc, char **argv);
 int				ft_strncmp(const char *s1, const char *s2, size_t n);
@@ -59,5 +62,5 @@ void			ft_set_algo(t_list **a, t_list **b, int stg_flag);
 float			ft_disorder(t_list *a);
 t_list			*ft_lstnew(int value);
 t_list			*ft_lst_last(t_list *lst);
-
+void	ft_lstadd_front(t_list **lst, t_list *new);
 #endif

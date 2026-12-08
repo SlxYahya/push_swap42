@@ -31,3 +31,27 @@ int ft_sqrt(int n)
 		i++;
 	return (i - 1);
 }
+
+void	ft_set_rank(t_list **a)
+{
+	t_list *sl;
+	t_list	*curr;
+	curr = *a;
+	int		rank;
+	
+	while (curr)
+	{
+		sl = *a;
+		rank = 0;
+		while (sl)
+		{
+			if (curr->value > sl->value)
+			{
+				rank++;
+			}
+			sl = sl->next;
+		}
+		curr->rank = rank;
+		curr = curr->next;
+	}
+}

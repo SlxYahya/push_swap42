@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lst_utils.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yasaber <yasaber@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: mohoussa <mohoussa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 14:46:49 by yasaber           #+#    #+#             */
-/*   Updated: 2026/12/02 19:28:50 by yasaber          ###   ########.fr       */
+/*   Updated: 2026/12/08 16:02:34 by mohoussa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@ t_list	*ft_lstnew(int value)
 	node->index = 0;
 	node->next = NULL;
 	node->prev = NULL;
+	node->rank = 0;
 	return (node);
 }
 
@@ -87,4 +88,11 @@ void ft_lstfree(t_list **lst)
 		curr = *lst;
 	}
 	free(*lst);
+}
+void	ft_lstadd_front(t_list **lst, t_list *new)
+{
+	if (!lst || !new)
+		return ;
+	new -> next = *lst;
+	*lst = new;
 }

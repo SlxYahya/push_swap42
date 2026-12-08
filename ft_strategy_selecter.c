@@ -32,11 +32,11 @@ void ft_set_algo(t_list **a, t_list **b, int stg_flag)
     {
         ft_simple_sort(a, b);
     }
-    if (stg_flag == 2)
+    else if (stg_flag == 2)
     {
         ft_medium_sort(a, b);
     }
-    if (stg_flag == 3)
+    else if (stg_flag == 3)
     {
         ft_complex_sort(a, b);
     }
