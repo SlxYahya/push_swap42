@@ -6,7 +6,7 @@
 /*   By: mohoussa <mohoussa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 14:37:25 by mohoussa          #+#    #+#             */
-/*   Updated: 2026/12/08 16:10:11 by mohoussa         ###   ########.fr       */
+/*   Updated: 2026/12/09 14:48:27 by mohoussa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,8 @@ int ft_max_to_top(t_list **b)
         }
         cur = cur->next;
     }
+    ft_lstfree(&cur);
+    
     return(max->index);
 }
 int ft_cal_chunksize(t_list *a)

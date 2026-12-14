@@ -69,6 +69,5 @@ int main(int argc, char **argv)
     ft_set_rank(&a);
     ft_set_algo(&a, &b, stg_flag);
     ft_lstfree(&a);
-    ft_lstfree(&b);
     return (0);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mohoussa <mohoussa@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mohoussa <mohoussa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 13:16:22 by yasaber           #+#    #+#             */
-/*   Updated: 2026/12/08 16:03:00 by mohoussa         ###   ########.fr       */
+/*   Updated: 2026/12/14 13:56:54 by mohoussa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,7 @@ int				ft_strncmp(const char *s1, const char *s2, size_t n);
 int				ft_strategy_selecter(char *av, int *i);
 int				ft_sqrt(int n);
 int 			ft_find_min(t_list *a);
+int				ft_find_max(t_list *a);
 int				ft_is_listed(t_list *a);
 unsigned int	ft_lstsize(t_list *lst);
 char			**ft_split(char const *s, char c);

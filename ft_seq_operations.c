@@ -48,6 +48,7 @@ void    ft_rotate(t_list **lst)
     head->next = NULL;
     last = head;
     head = *lst;
+
 }
 
 void    ft_reverse_rotate(t_list **lst)
