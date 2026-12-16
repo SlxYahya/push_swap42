@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mohoussa <mohoussa@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yasaber <yasaber@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 20:29:10 by mohoussa          #+#    #+#             */
-/*   Updated: 2026/12/16 20:34:03 by mohoussa         ###   ########.fr       */
+/*   Updated: 2026/12/16 21:22:17 by yasaber          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,29 +38,38 @@ char	**ft_free_splt(int i, char **str)
 	return (NULL);
 }
 
+t_list	*ft_assign_args(t_list **a, char **arr, int *j)
+{
+	t_list	*temp;
+	int		num;
+
+	while (arr[*j] != NULL)
+	{
+		if (ft_valid_atoi(arr[*j], &num) == -1)
+		{
+			ft_free_splt(*j, arr);
+			return (NULL);
+		}
+		temp = ft_lstnew(num);
+		if (temp == NULL)
+			return (NULL);
+		ft_lstadd_back(a, temp);
+		(*j)++;
+	}
+	return (*a);
+}
+
 static t_list	*ft_get_args(int argc, char **argv, t_list **a, int i)
 {
 	int		j;
-	int		num;
 	char	**arr;
-	t_list	*temp;
 
 	while (i < argc)
 	{
 		arr = ft_split(argv[i++], ' ');
 		j = 0;
-		while (arr[j] != NULL)
-		{
-			if (ft_valid_atoi(arr[j++], &num) == -1)
-			{
-				ft_free_splt(j, arr);
-				return (NULL);
-			}
-			temp = ft_lstnew(num);
-			if (temp == NULL)
-				return (NULL);
-			ft_lstadd_back(a, temp);
-		}
+		if (ft_assign_args(a, arr, &j) == NULL)
+			return (NULL);
 		if (arr[j] == NULL && j == 0)
 		{
 			ft_free_splt(j, arr);
