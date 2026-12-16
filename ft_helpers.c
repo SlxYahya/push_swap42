@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_helpers.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mohoussa <mohoussa@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/16 16:33:33 by mohoussa          #+#    #+#             */
+/*   Updated: 2026/12/16 16:35:43 by mohoussa         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 int	ft_strncmp(const char *s1, const char *s2, size_t n)
@@ -17,7 +29,7 @@ int	ft_strncmp(const char *s1, const char *s2, size_t n)
 	}
 	if (i == n)
 		return (0);
-    return ((unsigned char)s1[i] - (unsigned char)s2[i]);
+	return ((unsigned char)s1[i] - (unsigned char)s2[i]);
 }
 
 void	ft_putnbr_fd(int n, int fd)
@@ -40,7 +52,7 @@ void	ft_putnbr_fd(int n, int fd)
 	write(fd, &i, 1);
 }
 
-int ft_sqrt(int n)
+int	ft_sqrt(int n)
 {
 	int	i;
 
@@ -54,11 +66,11 @@ int ft_sqrt(int n)
 
 void	ft_set_rank(t_list **a)
 {
-	t_list *sl;
+	t_list	*sl;
 	t_list	*curr;
-	curr = *a;
 	int		rank;
-	
+
+	curr = *a;
 	while (curr)
 	{
 		sl = *a;

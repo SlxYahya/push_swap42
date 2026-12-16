@@ -1,16 +1,28 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_set_bench.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mohoussa <mohoussa@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/16 16:58:05 by mohoussa          #+#    #+#             */
+/*   Updated: 2026/12/16 17:01:31 by mohoussa         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
-void ft_set_bench(char *av,t_bench *bench, int *i)
+void	ft_set_bench(char *av, t_bench *bench, int *i)
 {
-    if (ft_strncmp(av, "--bench", 8) == 0)
-    {
-        *i += 1;
-        bench->bench_flag = 1;
-    }
-    else
-    {
-        bench->bench_flag = -1;
-    }
+	if (ft_strncmp(av, "--bench", 8) == 0)
+	{
+		*i += 1;
+		bench->bench_flag = 1;
+	}
+	else
+	{
+		bench->bench_flag = -1;
+	}
 	bench->dis = 0;
 	bench->sa = 0;
 	bench->sb = 0;
@@ -25,6 +37,7 @@ void ft_set_bench(char *av,t_bench *bench, int *i)
 	bench->rrr = 0;
 	bench->total = 0;
 }
+
 void	ft_swap_ops(t_bench *bench)
 {
 	write(2, "[bench] strategy:  ", 18);
@@ -63,14 +76,14 @@ void	ft_rotate_ops(t_bench *bench)
 	write(2, "\n", 1);
 }
 
-void    ft_print_bench(t_bench *bench)
+void	ft_print_bench(t_bench *bench)
 {
 	int		disorder;
 	char	c;
 
-    if (bench->bench_flag == 1)
-    {
-        write(2, "[bench] disorder:  ", 20);
+	if (bench->bench_flag == 1)
+	{
+		write(2, "[bench] disorder:  ", 20);
 		disorder = bench->dis;
 		if (disorder == 1)
 			write(2, "100%\n", 5);
@@ -89,5 +102,5 @@ void    ft_print_bench(t_bench *bench)
 		}
 		ft_swap_ops(bench);
 		ft_rotate_ops(bench);
-    }
+	}
 }

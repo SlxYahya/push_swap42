@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_disorder.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yasaber <yasaber@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: mohoussa <mohoussa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 12:00:48 by yasaber           #+#    #+#             */
-/*   Updated: 2026/12/16 10:52:10 by yasaber          ###   ########.fr       */
+/*   Updated: 2026/12/16 16:33:19 by mohoussa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 float	ft_disorder(t_list *lst, t_bench *bench)
 {
 	float	mistakes;
-	float pairs;
+	float	pairs;
 	t_list	*curr;
 
 	mistakes = 0;
