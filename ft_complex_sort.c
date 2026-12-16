@@ -1,6 +1,6 @@
 #include "push_swap.h"
 
-void    ft_complex_sort(t_list **a, t_list **b)
+void    ft_complex_sort(t_list **a, t_list **b, t_bench *bench)
 {
     int size;
     int max_bits;
@@ -8,6 +8,7 @@ void    ft_complex_sort(t_list **a, t_list **b)
 
     k = 0;
     max_bits = 32;
+    ft_disorder(*a, bench);
     size = ft_lstsize(*a);
     if (ft_is_listed(*a) == 1)
         return ;
@@ -16,27 +17,26 @@ void    ft_complex_sort(t_list **a, t_list **b)
         while (ft_is_listed(*a) == 0)
         {
             if (ft_find_max(*a) == 0)
-                ft_ra(a);
+                ft_ra(a, bench);
             else if (ft_find_min(*a) == 1)
-                ft_sa(a);
+                ft_sa(a, bench);
             else
-                ft_rra(a);
+                ft_rra(a, bench);
         }
         return ;
     }
-    ft_set_rank(a);
     while (k < max_bits)
     {
         while (size > 0)
         {
             if ((((*a)->rank >> k) & 1) == 0)
-                ft_pb(a, b);
+                ft_pb(a, b, bench);
             else
-                ft_ra(a);
+                ft_ra(a, bench);
             size--;
         }
         while (*b)
-            ft_pa(a, b);
+            ft_pa(a, b, bench);
         if (ft_is_listed(*a) == 1)
             break;
         k++;

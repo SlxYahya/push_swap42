@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lst_utils.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mohoussa <mohoussa@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: yasaber <yasaber@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 14:46:49 by yasaber           #+#    #+#             */
-/*   Updated: 2026/12/08 16:02:34 by mohoussa         ###   ########.fr       */
+/*   Updated: 2026/12/15 20:57:04 by yasaber          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,11 +88,4 @@ void ft_lstfree(t_list **lst)
 		curr = *lst;
 	}
 	free(*lst);
-}
-void	ft_lstadd_front(t_list **lst, t_list *new)
-{
-	if (!lst || !new)
-		return ;
-	new -> next = *lst;
-	*lst = new;
 }

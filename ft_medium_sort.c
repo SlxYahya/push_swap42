@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_medium_sort.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mohoussa <mohoussa@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: yasaber <yasaber@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 14:37:25 by mohoussa          #+#    #+#             */
-/*   Updated: 2026/12/09 14:48:27 by mohoussa         ###   ########.fr       */
+/*   Updated: 2026/12/16 14:26:37 by yasaber          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,7 @@ int ft_max_to_top(t_list **b)
     
     return(max->index);
 }
+
 int ft_cal_chunksize(t_list *a)
 {
     int chunk_size;
@@ -50,31 +51,32 @@ int ft_cal_chunksize(t_list *a)
     chunk_size = i - 1;
     return(chunk_size);
 }
-void    ft_medop(t_list **a,t_list **b,int min_rank, int max_rank)
+
+void    ft_medop(t_list **a,t_list **b, t_bench *bench, t_rank *rank)
 {
     int size;
-    int rank;
+    int ranks;
     int middle;
 
-    middle = (max_rank + min_rank) / 2;
+    middle = ((rank)->max_rank + (rank)->min_rank) / 2;
     size = ft_lstsize(*a);
     while (size > 0 && *a)
     {
-        if ((*a)->rank >= min_rank && (*a)->rank <= max_rank)
+        if ((*a)->rank >= (rank)->min_rank && (*a)->rank <= (rank)->max_rank)
         {
-            rank = (*a)->rank;
-            ft_pb(a,b);
-            if (rank <= middle)
+            ranks = (*a)->rank;
+            ft_pb(a, b, bench);
+            if (ranks <= middle)
             {
-                ft_rb(b);
+                ft_rb(b, bench);
             }
         }
         else
-            ft_ra(a);
+            ft_ra(a, bench);
         size--;
     }
 }
-void    ft_bring_to_top(t_list **b)
+void    ft_bring_to_top(t_list **b, t_bench *bench)
 {
     int count;
     int size;
@@ -87,7 +89,7 @@ void    ft_bring_to_top(t_list **b)
     {
         while (count < index)
         {
-            ft_rb(b);
+            ft_rb(b, bench);
             count++;
         }
     }
@@ -95,37 +97,37 @@ void    ft_bring_to_top(t_list **b)
     {
         while (count < size - index)
         {
-            ft_rrb(b);
+            ft_rrb(b, bench);
             count++;
         }
     }
 }
 
 
-void    ft_medium_sort(t_list **a, t_list **b)
+void    ft_medium_sort(t_list **a, t_list **b, t_bench *bench)
 {
+    t_rank rank;
     int size;
     int chunk_size;
-    int min_rank;
-    int max_rank;
 
     size = ft_lstsize(*a);
+    ft_disorder(*a, bench);
     chunk_size = ft_cal_chunksize(*a);
-    min_rank = 0;
-    while(min_rank < size)
+    rank.min_rank = 0;
+    while(rank.min_rank < size && ft_is_listed(*a) == 0)
     {
-        max_rank = chunk_size +  min_rank - 1;
-        if (max_rank >= size)
+        rank.max_rank = chunk_size +  rank.min_rank - 1;
+        if (rank.max_rank >= size)
         {
-            max_rank = size - 1;
+            rank.max_rank = size - 1;
         }
-        ft_medop(a, b, min_rank, max_rank);
-        min_rank += chunk_size;
+        ft_medop(a, b, bench, &rank);
+        rank.min_rank += chunk_size;
     }
 
         while (*b)
         {
-            ft_bring_to_top(b);
-            ft_pa(a,b);
+            ft_bring_to_top(b, bench);
+            ft_pa(a,b, bench);
         }
 }
