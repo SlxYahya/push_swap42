@@ -6,7 +6,7 @@
 /*   By: yasaber <yasaber@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 13:16:22 by yasaber           #+#    #+#             */
-/*   Updated: 2026/12/17 14:49:11 by yasaber          ###   ########.fr       */
+/*   Updated: 2026/12/17 16:14:00 by yasaber          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ typedef struct s_rank
 	int	min_rank;
 	int	max_rank;
 }	t_rank;
-;
+
 int				ft_valid_atoi(char *str, int *num);
 int				main(int argc, char **argv);
 int				ft_strncmp(const char *s1, const char *s2, size_t n);
@@ -92,5 +92,6 @@ float			ft_disorder(t_list *a, t_bench *bench);
 size_t			ft_strlen(const char *str);
 t_list			*ft_lstnew(int value);
 t_list			*ft_lst_last(t_list *lst);
+void print_lst(t_list *lst);
 
 #endif

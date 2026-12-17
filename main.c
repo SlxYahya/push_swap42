@@ -6,7 +6,7 @@
 /*   By: yasaber <yasaber@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 20:29:10 by mohoussa          #+#    #+#             */
-/*   Updated: 2026/12/17 14:48:24 by yasaber          ###   ########.fr       */
+/*   Updated: 2026/12/17 16:10:43 by yasaber          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,8 +32,11 @@ static int	ft_dupcheck(t_list *lst)
 
 char	**ft_free_splt(int i, char **str)
 {
-	while (i > 0)
-		free(str[--i]);
+	while (i >= 0)
+	{
+		free(str[i]);
+		i--;
+	}
 	free(str);
 	return (NULL);
 }
@@ -56,6 +59,8 @@ t_list	*ft_assign_args(t_list **a, char **arr, int *j)
 		ft_lstadd_back(a, temp);
 		(*j)++;
 	}
+	if (*j == 0)
+		ft_free_splt(*j, arr);
 	return (*a);
 }
 
@@ -103,6 +108,7 @@ int	main(int argc, char **argv)
 	}
 	ft_set_rank(&a);
 	ft_set_algo(&a, &b, &bench);
+	print_lst(a);
 	ft_lstfree(&a);
 	return (0);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_adaptive_sort.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mohoussa <mohoussa@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yasaber <yasaber@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 16:21:52 by mohoussa          #+#    #+#             */
-/*   Updated: 2026/12/16 16:26:40 by mohoussa         ###   ########.fr       */
+/*   Updated: 2026/12/17 15:49:51 by yasaber          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,12 +22,12 @@ void	ft_adaptive_sort(t_list **a, t_list **b, t_bench *bench)
 		ft_simple_sort(a, b, bench);
 		(bench)->stg = "Adaptive / O(n^2)";
 	}
-	if (dis >= 0.2 && dis <= 0.5)
+	if (dis >= 0.2 && dis < 0.5)
 	{
 		ft_medium_sort(a, b, bench);
 		(bench)->stg = "Adaptive / O(n√n)";
 	}
-	if (dis > 0.5)
+	if (dis >= 0.5)
 	{
 		ft_complex_sort(a, b, bench);
 		(bench)->stg = "Adaptive / O(nlogn)";

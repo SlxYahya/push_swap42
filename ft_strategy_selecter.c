@@ -6,7 +6,7 @@
 /*   By: yasaber <yasaber@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 20:25:31 by mohoussa          #+#    #+#             */
-/*   Updated: 2026/12/17 14:51:28 by yasaber          ###   ########.fr       */
+/*   Updated: 2026/12/17 16:08:45 by yasaber          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,6 +56,8 @@ void	ft_set_algo(t_list **a, t_list **b, t_bench *bench)
 		ft_complex_sort(a, b, bench);
 	}
 	else
+	{
 		ft_adaptive_sort(a, b, bench);
+	}
 	ft_print_bench(bench);
 }

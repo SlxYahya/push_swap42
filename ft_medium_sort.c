@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_medium_sort.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mohoussa <mohoussa@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yasaber <yasaber@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 14:37:25 by mohoussa          #+#    #+#             */
-/*   Updated: 2026/12/16 16:46:16 by mohoussa         ###   ########.fr       */
+/*   Updated: 2026/12/17 15:50:58 by yasaber          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,6 +102,24 @@ void	ft_bring_to_top(t_list **b, t_bench *bench)
 	}
 }
 
+int	ft_small_medium_sort(t_list **a, t_bench *bench, int size)
+{
+	if (size <= 3)
+	{
+		while (ft_is_listed(*a) == 0)
+		{
+			if (ft_find_max(*a) == 0)
+				ft_ra(a, bench);
+			else if (ft_find_min(*a) == 1)
+				ft_sa(a, bench);
+			else
+				ft_rra(a, bench);
+		}
+		return (0);
+	}
+	return (-1);
+}
+
 void	ft_medium_sort(t_list **a, t_list **b, t_bench *bench)
 {
 	t_rank	rank;
@@ -110,6 +128,8 @@ void	ft_medium_sort(t_list **a, t_list **b, t_bench *bench)
 
 	size = ft_lstsize(*a);
 	ft_disorder(*a, bench);
+	if (ft_small_medium_sort(a, bench, size) == 0)
+		return ;
 	chunk_size = ft_cal_chunksize(*a);
 	rank.min_rank = 0;
 	while (rank.min_rank < size && ft_is_listed(*a) == 0)
