@@ -3,39 +3,42 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strategy_selecter.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mohoussa <mohoussa@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yasaber <yasaber@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 20:25:31 by mohoussa          #+#    #+#             */
-/*   Updated: 2026/12/16 20:27:34 by mohoussa         ###   ########.fr       */
+/*   Updated: 2026/12/17 14:51:28 by yasaber          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	ft_strategy_selecter(char *av, t_bench *bench, int *i)
+void	ft_strategy_selecter(char **av, t_bench *bench, int *i)
 {
-	if (ft_strncmp(av, "--simple", 8) == 0)
+	ft_set_bench(av, bench, i);
+	if (ft_strncmp(av[*i], "--simple", 12) == 0)
 	{
 		*i += 1;
 		(bench)->stg = "Simple";
 	}
-	else if (ft_strncmp(av, "--medium", 8) == 0)
+	else if (ft_strncmp(av[*i], "--medium", 12) == 0)
 	{
 		*i += 1;
 		(bench)->stg = "Medium";
 	}
-	else if (ft_strncmp(av, "--complex", 9) == 0)
+	else if (ft_strncmp(av[*i], "--complex", 12) == 0)
 	{
 		*i += 1;
 		(bench)->stg = "Complex";
 	}
-	else if (ft_strncmp(av, "--adaptive", 8) == 0)
+	else if (ft_strncmp(av[*i], "--adaptive", 12) == 0)
 	{
 		*i += 1;
 		(bench)->stg = "Adaptive";
 	}
 	else
 		(bench)->stg = "Adaptive";
+	if(bench->bench_flag == -1)
+		ft_set_bench(av, bench, i);
 }
 
 void	ft_set_algo(t_list **a, t_list **b, t_bench *bench)

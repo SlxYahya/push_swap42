@@ -6,7 +6,7 @@
 /*   By: yasaber <yasaber@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 20:29:10 by mohoussa          #+#    #+#             */
-/*   Updated: 2026/12/16 21:22:17 by yasaber          ###   ########.fr       */
+/*   Updated: 2026/12/17 14:48:24 by yasaber          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,8 +94,7 @@ int	main(int argc, char **argv)
 	i = 1;
 	if (argc <= 1)
 		return (0);
-	ft_set_bench(argv[i], &bench, &i);
-	ft_strategy_selecter(argv[i], &bench, &i);
+	ft_strategy_selecter(argv, &bench, &i);
 	if (ft_get_args(argc, argv, &a, i) == NULL)
 	{
 		write(2, "Error\n", 6);

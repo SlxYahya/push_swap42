@@ -3,18 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   ft_set_bench.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mohoussa <mohoussa@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yasaber <yasaber@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 16:58:05 by mohoussa          #+#    #+#             */
-/*   Updated: 2026/12/16 17:01:31 by mohoussa         ###   ########.fr       */
+/*   Updated: 2026/12/17 14:49:05 by yasaber          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	ft_set_bench(char *av, t_bench *bench, int *i)
+void	ft_set_bench(char **av, t_bench *bench, int *i)
 {
-	if (ft_strncmp(av, "--bench", 8) == 0)
+	if (ft_strncmp(av[*i], "--bench", 8) == 0)
 	{
 		*i += 1;
 		bench->bench_flag = 1;

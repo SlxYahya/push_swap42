@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mohoussa <mohoussa@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yasaber <yasaber@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 13:16:22 by yasaber           #+#    #+#             */
-/*   Updated: 2026/12/16 20:37:13 by mohoussa         ###   ########.fr       */
+/*   Updated: 2026/12/17 14:49:11 by yasaber          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,9 +82,9 @@ void			ft_simple_sort(t_list **a, t_list **b, t_bench *bench);
 void			ft_adaptive_sort(t_list **a, t_list **b, t_bench *bench);
 void			ft_complex_sort(t_list **a, t_list **b, t_bench *bench);
 void			ft_medium_sort(t_list **a, t_list **b, t_bench *bench);
-void			ft_set_bench(char *av, t_bench *bench, int *i);
+void			ft_set_bench(char **av, t_bench *bench, int *i);
 void			ft_set_algo(t_list **a, t_list **b, t_bench *bench);
-void			ft_strategy_selecter(char *av, t_bench *bench, int *i);
+void			ft_strategy_selecter(char **av, t_bench *bench, int *i);
 void			ft_set_index(t_list **a);
 void			ft_set_rank(t_list **a);
 void			ft_print_bench(t_bench *bench);
