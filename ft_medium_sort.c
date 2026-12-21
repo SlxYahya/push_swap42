@@ -6,7 +6,7 @@
 /*   By: yasaber <yasaber@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 14:37:25 by mohoussa          #+#    #+#             */
-/*   Updated: 2026/12/17 15:50:58 by yasaber          ###   ########.fr       */
+/*   Updated: 2026/12/21 10:51:29 by yasaber          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,24 +100,6 @@ void	ft_bring_to_top(t_list **b, t_bench *bench)
 			count++;
 		}
 	}
-}
-
-int	ft_small_medium_sort(t_list **a, t_bench *bench, int size)
-{
-	if (size <= 3)
-	{
-		while (ft_is_listed(*a) == 0)
-		{
-			if (ft_find_max(*a) == 0)
-				ft_ra(a, bench);
-			else if (ft_find_min(*a) == 1)
-				ft_sa(a, bench);
-			else
-				ft_rra(a, bench);
-		}
-		return (0);
-	}
-	return (-1);
 }
 
 void	ft_medium_sort(t_list **a, t_list **b, t_bench *bench)

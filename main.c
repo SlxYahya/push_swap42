@@ -6,7 +6,7 @@
 /*   By: yasaber <yasaber@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 20:29:10 by mohoussa          #+#    #+#             */
-/*   Updated: 2026/12/17 16:10:43 by yasaber          ###   ########.fr       */
+/*   Updated: 2026/12/21 10:32:09 by yasaber          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,7 +108,6 @@ int	main(int argc, char **argv)
 	}
 	ft_set_rank(&a);
 	ft_set_algo(&a, &b, &bench);
-	print_lst(a);
 	ft_lstfree(&a);
 	return (0);
 }

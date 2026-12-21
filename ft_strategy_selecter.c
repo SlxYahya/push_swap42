@@ -6,7 +6,7 @@
 /*   By: yasaber <yasaber@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 20:25:31 by mohoussa          #+#    #+#             */
-/*   Updated: 2026/12/17 16:08:45 by yasaber          ###   ########.fr       */
+/*   Updated: 2026/12/21 10:55:09 by yasaber          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ void	ft_strategy_selecter(char **av, t_bench *bench, int *i)
 	}
 	else
 		(bench)->stg = "Adaptive";
-	if(bench->bench_flag == -1)
+	if (bench->bench_flag == -1)
 		ft_set_bench(av, bench, i);
 }
 

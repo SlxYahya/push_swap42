@@ -6,7 +6,7 @@
 /*   By: yasaber <yasaber@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 16:58:05 by mohoussa          #+#    #+#             */
-/*   Updated: 2026/12/17 14:49:05 by yasaber          ###   ########.fr       */
+/*   Updated: 2026/12/21 10:35:18 by yasaber          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,32 +40,32 @@ void	ft_set_bench(char **av, t_bench *bench, int *i)
 
 void	ft_swap_ops(t_bench *bench)
 {
-	write(2, "[bench] strategy:  ", 18);
+	write(2, "[bench] strategy:  ", 19);
 	write(2, bench->stg, ft_strlen(bench->stg));
 	write(2, "\n", 1);
-	write(2, "[bench] total_ops:  ", 19);
+	write(2, "[bench] total_ops:  ", 20);
 	ft_putnbr_fd(bench->total, 2);
 	write(2, "\n", 1);
-	write(2, "[bench] sa:  ", 14);
+	write(2, "[bench] sa:  ", 13);
 	ft_putnbr_fd(bench->sa, 2);
 	write(2, "  sb:  ", 8);
 	ft_putnbr_fd(bench->sb, 2);
-	write(2, "  ss:  ", 8);
+	write(2, "  ss:  ", 7);
 	ft_putnbr_fd(bench->ss, 2);
-	write(2, "  pa:  ", 8);
+	write(2, "  pa:  ", 7);
 	ft_putnbr_fd(bench->pa, 2);
-	write(2, "  pb:  ", 8);
+	write(2, "  pb:  ", 7);
 	ft_putnbr_fd(bench->pb, 2);
 	write(2, "\n", 1);
 }
 
 void	ft_rotate_ops(t_bench *bench)
 {
-	write(2, "[bench] ra:  ", 14);
+	write(2, "[bench] ra:  ", 13);
 	ft_putnbr_fd(bench->ra, 2);
-	write(2, "  rb:  ", 8);
+	write(2, "  rb:  ", 7);
 	ft_putnbr_fd(bench->rb, 2);
-	write(2, "  rr:  ", 8);
+	write(2, "  rr:  ", 7);
 	ft_putnbr_fd(bench->rr, 2);
 	write(2, "  rra:  ", 8);
 	ft_putnbr_fd(bench->rra, 2);
@@ -83,15 +83,15 @@ void	ft_print_bench(t_bench *bench)
 
 	if (bench->bench_flag == 1)
 	{
-		write(2, "[bench] disorder:  ", 20);
+		write(2, "[bench] disorder:  ", 19);
 		disorder = bench->dis;
 		if (disorder == 1)
-			write(2, "100%\n", 5);
+			write(2, "100.00%\n", 8);
 		else
 		{
 			disorder = bench->dis * 100;
 			ft_putnbr_fd(disorder, 2);
-			write(2, ",", 1);
+			write(2, ".", 1);
 			disorder = bench->dis * 1000;
 			c = disorder % 10 + '0';
 			write(2, &c, 1);
