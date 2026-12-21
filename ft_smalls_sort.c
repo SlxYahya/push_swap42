@@ -6,13 +6,13 @@
 /*   By: yasaber <yasaber@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 10:56:20 by yasaber           #+#    #+#             */
-/*   Updated: 2026/12/21 10:56:48 by yasaber          ###   ########.fr       */
+/*   Updated: 2026/12/21 18:09:14 by yasaber          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	ft_small_medium_sort(t_list **a, t_bench *bench, int size)
+int	ft_small_sort(t_list **a, t_bench *bench, int size)
 {
 	if (size <= 3)
 	{

@@ -6,7 +6,7 @@
 /*   By: yasaber <yasaber@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 14:37:25 by mohoussa          #+#    #+#             */
-/*   Updated: 2026/12/21 10:51:29 by yasaber          ###   ########.fr       */
+/*   Updated: 2026/12/21 18:09:22 by yasaber          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -109,7 +109,7 @@ void	ft_medium_sort(t_list **a, t_list **b, t_bench *bench)
 
 	size = ft_lstsize(*a);
 	ft_disorder(*a, bench);
-	if (ft_small_medium_sort(a, bench, size) == 0)
+	if (ft_small_sort(a, bench, size) == 0)
 		return ;
 	chunk_size = ft_cal_chunksize(*a);
 	rank.min_rank = 0;

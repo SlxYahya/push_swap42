@@ -6,31 +6,11 @@
 /*   By: yasaber <yasaber@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 16:26:52 by mohoussa          #+#    #+#             */
-/*   Updated: 2026/12/16 21:23:15 by yasaber          ###   ########.fr       */
+/*   Updated: 2026/12/21 18:11:35 by yasaber          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-void	ft_small_size_sort(t_list **a, t_bench *bench)
-{
-	int	size;
-
-	size = ft_lstsize(*a);
-	if (size == 3)
-	{
-		while (ft_is_listed(*a) == 0)
-		{
-			if (ft_find_max(*a) == 0)
-				ft_ra(a, bench);
-			else if (ft_find_min(*a) == 1)
-				ft_sa(a, bench);
-			else
-				ft_rra(a, bench);
-		}
-		return ;
-	}
-}
 
 void	ft_sort_process(t_list **a, t_list **b, t_bench *bench)
 {
@@ -61,9 +41,13 @@ void	ft_sort_process(t_list **a, t_list **b, t_bench *bench)
 
 void	ft_complex_sort(t_list **a, t_list **b, t_bench *bench)
 {
+	int	size;
+
+	size = ft_lstsize(*a);
 	ft_disorder(*a, bench);
 	if (ft_is_listed(*a) == 1)
 		return ;
-	ft_small_size_sort(a, bench);
+	if (ft_small_sort(a, bench, size) == 0)
+		return ;
 	ft_sort_process(a, b, bench);
 }

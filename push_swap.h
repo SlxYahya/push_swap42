@@ -6,7 +6,7 @@
 /*   By: yasaber <yasaber@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 13:16:22 by yasaber           #+#    #+#             */
-/*   Updated: 2026/12/21 11:51:37 by yasaber          ###   ########.fr       */
+/*   Updated: 2026/12/21 18:09:37 by yasaber          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ int				ft_sqrt(int n);
 int				ft_find_min(t_list *a);
 int				ft_find_max(t_list *a);
 int				ft_is_listed(t_list *a);
-int				ft_small_medium_sort(t_list **a, t_bench *bench, int size);
+int				ft_small_sort(t_list **a, t_bench *bench, int size);
 unsigned int	ft_lstsize(t_list *lst);
 char			**ft_split(char const *s, char c);
 void			ft_putnbr_fd(int n, int fd);
