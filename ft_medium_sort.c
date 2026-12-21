@@ -30,7 +30,6 @@ int	ft_max_to_top(t_list **b)
 		}
 		cur = cur->next;
 	}
-	ft_lstfree(&cur);
 	return (max->index);
 }
 
