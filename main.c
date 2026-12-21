@@ -6,7 +6,7 @@
 /*   By: yasaber <yasaber@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 20:29:10 by mohoussa          #+#    #+#             */
-/*   Updated: 2026/12/21 10:32:09 by yasaber          ###   ########.fr       */
+/*   Updated: 2026/12/21 17:32:57 by yasaber          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,15 +30,17 @@ static int	ft_dupcheck(t_list *lst)
 	return (0);
 }
 
-char	**ft_free_splt(int i, char **str)
+void	ft_free_splt(char **str)
 {
-	while (i >= 0)
+	int	j;
+
+	j = 0;
+	while (str[j])
 	{
-		free(str[i]);
-		i--;
+		free(str[j]);
+		j++;
 	}
 	free(str);
-	return (NULL);
 }
 
 t_list	*ft_assign_args(t_list **a, char **arr, int *j)
@@ -46,11 +48,13 @@ t_list	*ft_assign_args(t_list **a, char **arr, int *j)
 	t_list	*temp;
 	int		num;
 
+	if (!arr)
+		return (NULL);
 	while (arr[*j] != NULL)
 	{
 		if (ft_valid_atoi(arr[*j], &num) == -1)
 		{
-			ft_free_splt(*j, arr);
+			ft_free_splt(arr);
 			return (NULL);
 		}
 		temp = ft_lstnew(num);
@@ -59,8 +63,11 @@ t_list	*ft_assign_args(t_list **a, char **arr, int *j)
 		ft_lstadd_back(a, temp);
 		(*j)++;
 	}
-	if (*j == 0)
-		ft_free_splt(*j, arr);
+	if (arr[0] == NULL)
+	{
+		ft_free_splt(arr);
+		return (NULL);
+	}
 	return (*a);
 }
 
@@ -77,10 +84,10 @@ static t_list	*ft_get_args(int argc, char **argv, t_list **a, int i)
 			return (NULL);
 		if (arr[j] == NULL && j == 0)
 		{
-			ft_free_splt(j, arr);
+			ft_free_splt(arr);
 			return (NULL);
 		}
-		ft_free_splt(j, arr);
+		ft_free_splt(arr);
 	}
 	if (ft_dupcheck(*a) != 0)
 		return (NULL);
