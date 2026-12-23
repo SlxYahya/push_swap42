@@ -6,7 +6,7 @@
 /*   By: yasaber <yasaber@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 16:58:05 by mohoussa          #+#    #+#             */
-/*   Updated: 2026/12/21 10:35:18 by yasaber          ###   ########.fr       */
+/*   Updated: 2026/12/23 10:48:00 by yasaber          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ void	ft_swap_ops(t_bench *bench)
 	write(2, "\n", 1);
 	write(2, "[bench] sa:  ", 13);
 	ft_putnbr_fd(bench->sa, 2);
-	write(2, "  sb:  ", 8);
+	write(2, "  sb:  ", 7);
 	ft_putnbr_fd(bench->sb, 2);
 	write(2, "  ss:  ", 7);
 	ft_putnbr_fd(bench->ss, 2);

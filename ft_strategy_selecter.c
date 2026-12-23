@@ -6,7 +6,7 @@
 /*   By: yasaber <yasaber@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 20:25:31 by mohoussa          #+#    #+#             */
-/*   Updated: 2026/12/21 10:55:09 by yasaber          ###   ########.fr       */
+/*   Updated: 2026/12/23 11:14:33 by yasaber          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,17 +18,17 @@ void	ft_strategy_selecter(char **av, t_bench *bench, int *i)
 	if (ft_strncmp(av[*i], "--simple", 12) == 0)
 	{
 		*i += 1;
-		(bench)->stg = "Simple";
+		(bench)->stg = "Simple / O(n^2)";
 	}
 	else if (ft_strncmp(av[*i], "--medium", 12) == 0)
 	{
 		*i += 1;
-		(bench)->stg = "Medium";
+		(bench)->stg = "Medium / O(n√n)";
 	}
 	else if (ft_strncmp(av[*i], "--complex", 12) == 0)
 	{
 		*i += 1;
-		(bench)->stg = "Complex";
+		(bench)->stg = "Complex / O(nlogn)";
 	}
 	else if (ft_strncmp(av[*i], "--adaptive", 12) == 0)
 	{
