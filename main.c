@@ -6,7 +6,7 @@
 /*   By: yasaber <yasaber@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 20:29:10 by mohoussa          #+#    #+#             */
-/*   Updated: 2026/12/24 13:24:02 by yasaber          ###   ########.fr       */
+/*   Updated: 2027/01/02 11:00:24 by yasaber          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,7 +103,7 @@ int	main(int argc, char **argv)
 	{
 		write(2, "Error\n", 6);
 		ft_lstfree(&a);
-		return (-1);
+		return (1);
 	}
 	ft_set_rank(&a);
 	ft_set_algo(&a, &b, &bench);
